@@ -1,43 +1,157 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Northbridge University Certificate Services</title><meta name="description" content="Search your trade. Pass the free 20-question test. Get your certificate for your CV.">
-<link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="styles.css"></head><body>
-<header><a class="brand" href="#top"><img src="assets/logo.png" alt="Northbridge University logo"><span>Northbridge University<br><small>Certificate Services</small></span></a>
-<nav><a href="#trades">Courses</a><a href="#sample">Sample</a><a href="#verify">Verify Certificate</a><a href="#retrieve">Get My Certificate</a></nav></header>
-<main id="top">
-<section class="hero"><p class="eyebrow">NORTHBRIDGE UNIVERSITY • QUICK CERTIFICATES</p>
-<h1>Your Experience. Certified for Your CV.</h1>
-<p>Give the free exam. Pass it. Get your certificate on your experience base — ready to add to your CV.</p>
-<div class="search"><input id="search" type="search" placeholder="Search your trade — Welder, WPR…" aria-label="Search your trade"></div>
-<div id="searchResults" class="list"></div>
-<a class="btn" href="#trades">TEST START NOW</a>
-<div class="chips"><span>Free test</span><span>20 questions</span><span>Instant certificate preview</span><span>QR verified</span></div></section>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northbridge University Certificate Services</title>
+<meta name="description" content="Search your trade. Pass the free 20-question test. Get your certificate for your CV.">
+<link rel="icon" href="assets/logo.png"><link rel="stylesheet" href="styles.css"></head>
+<body id="top">
+<header class="site-header">
+  <a class="brand" href="#top"><img src="assets/logo.png" alt="Northbridge University logo"><span>Northbridge University<small>Certificate Services</small></span></a>
+  <nav class="main-nav" aria-label="Main">
+    <a href="#trades">Courses</a><a href="#language">Language Tests</a>
+    <span class="has-menu"><a href="#institute">Institute ▾</a><span class="menu"><a href="#institute">About</a><a href="#sample">Sample Certificate</a><a href="#verify">Verify Certificate</a><a href="#retrieve">Get My Certificate</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></span></span>
+    <a href="#teams">For Teams</a>
+  </nav>
+  <div class="header-actions">
+    <a class="icon-btn" href="#trades" aria-label="Basket">🛒</a>
+    <a class="signin" href="#retrieve">Sign in</a><span class="lang">EN</span><a class="icon-btn" href="#faq" aria-label="Help">?</a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+  <nav class="mobile-nav" id="mobileNav" hidden>
+    <a href="#trades">Courses</a><a href="#language">Language Tests</a><a href="#institute">Institute</a><a href="#teams">For Teams</a>
+    <a href="#verify">Verify Certificate</a><a href="#retrieve">Get My Certificate / Retrieve Certificate</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+  </nav>
+</header>
 
-<section id="sample"><h2>Sample Certificate &amp; Transcript</h2>
-<img class="sample" src="assets/sample-certificate.png" alt="Sample certificate">
-<img class="sample" src="assets/sample-transcript.png" alt="Sample transcript">
-<button class="btn green" onclick="verifyCert('NBU-2026-00001')">Verify Certificate</button></section>
+<main>
+<section class="hero">
+  <div class="hero-glass">
+    <p class="eyebrow">NORTHBRIDGE UNIVERSITY • QUICK CERTIFICATES</p>
+    <h1>Your Experience. Certified for Your CV.</h1>
+    <p class="hero-sub">Give the free exam. Pass it. Get your certificate on your experience base — ready to add to your CV.</p>
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input id="search" type="search" placeholder="Search your trade — Welder, WPR…" aria-label="Search your trade" autocomplete="off">
+      <button id="clearSearch" class="clear" hidden aria-label="Clear search">×</button>
+    </div>
+    <div id="searchResults" class="list search-results"></div>
+    <a class="btn btn-hero" href="#trades" id="testStartNow">TEST START NOW</a>
+    <div class="chips"><span>✓ Free test</span><span>✓ 20 questions</span><span>✓ Instant certificate preview</span><span>✓ QR verified</span></div>
+  </div>
+  <div class="stats">
+    <div><b>159</b><span>Certificate pathways</span></div>
+    <div><b>10,991</b><span>Exam questions</span></div>
+    <div><b>12</b><span>Program bundles</span></div>
+    <div><b>26</b><span>Language tests</span></div>
+  </div>
+</section>
 
-<section id="trades"><h2>Quick Certificates</h2><p>Draft for university review — programs subject to university approval.</p>
-<div id="tradeList" class="list"></div><button id="seeMore" class="btn outline">See More</button></section>
+<section class="section" id="how">
+  <h2>How it works</h2>
+  <div class="cards3">
+    <article><div class="step">1</div><h3>Search your trade</h3><p>Find your trade or course and start the free test. No payment before the test.</p></article>
+    <article><div class="step">2</div><h3>Pass the free exam</h3><p>20 medium questions, random for every person. Fail? Re-exam with new questions.</p></article>
+    <article><div class="step">3</div><h3>Get your certificate</h3><p>Enter name, email and phone. Your certificate and transcript are generated instantly.</p></article>
+  </div>
+</section>
 
-<section id="exam" hidden><h2 id="examTitle"></h2><p id="examMeta"></p><div class="bar"><i id="progress"></i></div>
-<div id="questionBox"></div></section>
+<section class="section sample-section" id="sample">
+  <h2 class="dark-text">Sample Certificate</h2>
+  <img class="sample" src="assets/sample-certificate.png" alt="Sample certificate">
+  <h2 class="dark-text">Transcript</h2>
+  <img class="sample" src="assets/sample-transcript.png" alt="Sample transcript">
+  <button class="btn green big" onclick="verifyCert('NBU-2026-00001')">Verify Certificate</button>
+</section>
 
-<section id="result" hidden><h2 id="resultTitle"></h2><p id="resultText"></p>
-<form id="passForm" hidden><label>Full name<input name="name" required></label>
-<label>Email<input name="email" type="email" required></label>
-<label>Phone number<input name="phone" required></label>
-<button class="btn">Issue Certificate</button></form>
-<button id="reExam" class="btn outline" hidden>Re-exam with new questions</button>
-<div id="preview"></div><div id="payBox"></div></section>
+<section class="section" id="trades">
+  <h2>Quick Certificates</h2>
+  <p class="muted">Draft for university review — programs subject to university approval. Free 20-question test for every trade.</p>
+  <div class="cat-chips" id="catChips"></div>
+  <div id="tradeList" class="list"></div>
+  <button id="seeMore" class="btn outline big">See More</button>
+</section>
 
-<section id="verify"><h2>Verify Certificate</h2><form id="verifyForm"><input name="cert" placeholder="Certificate number e.g. NBU-2026-00001" required><button class="btn green">Verify Certificate</button></form><div id="verifyOut"></div></section>
+<section class="section" id="language">
+  <h2>Language Tests</h2>
+  <p class="muted">26 language tests with CEFR A1–C2 level bands. 20-question test, instant result.</p>
+  <div class="lang-grid" id="langGrid"></div>
+</section>
 
-<section id="retrieve"><h2>Get My Certificate / Retrieve Certificate</h2>
-<form id="retrieveForm"><input name="cert" placeholder="Certificate / registration number" required>
-<input name="email" type="email" placeholder="Email used at Issue Certificate (for payment/download)">
-<button class="btn">Retrieve Certificate</button></form><div id="retrieveOut"></div></section>
+<section class="section" id="programs">
+  <h2>Program Bundles</h2>
+  <p class="muted">12 program bundles combining related courses into one certificate pathway.</p>
+  <div class="cards3" id="programGrid"></div>
+</section>
+
+<section class="section" id="teams">
+  <h2>For Teams</h2>
+  <p>Test your whole team in their trades. Every worker gets a verifiable certificate with a unique registration number and QR code.</p>
+  <a class="btn" href="#contact">Contact us for teams</a>
+</section>
+
+<section class="section" id="institute">
+  <h2>About Northbridge University</h2>
+  <p>Northbridge University Certificate Services provides online trade and professional certificate assessments. Search your trade, pass the free exam, and get your certificate ready to add to your CV. Every certificate carries a unique registration number that employers can verify online.</p>
+  <p class="muted">Assessment certificates confirm the knowledge assessment result. They are not a government licence, diploma, degree or accredited qualification.</p>
+</section>
+
+<section class="section exam-section" id="exam" hidden>
+  <button class="back" id="examBack">← Back to courses</button>
+  <div id="examStage"></div>
+</section>
+
+<section class="section" id="result" hidden>
+  <h2 id="resultTitle"></h2><p id="resultText"></p><div id="topicBreakdown"></div>
+  <form id="passForm" hidden>
+    <label>Full name<input name="name" required autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Phone number<input name="phone" required autocomplete="tel"></label>
+    <button class="btn big">Issue Certificate</button>
+  </form>
+  <button id="reExam" class="btn outline big" hidden>Re-exam with new questions</button>
+  <div id="preview"></div><div id="payBox"></div>
+</section>
+
+<section class="section" id="verify">
+  <h2>Verify Certificate</h2>
+  <p class="muted">Enter the certificate / registration number to check it against our records.</p>
+  <form id="verifyForm" class="inline-form"><input name="cert" placeholder="Certificate number e.g. NBU-2026-00001" required><button class="btn green">Verify Certificate</button></form>
+  <div id="verifyOut"></div>
+</section>
+
+<section class="section" id="retrieve">
+  <h2>Get My Certificate / Retrieve Certificate</h2>
+  <p class="muted">Enter your certificate / registration number to see your certificate again. Payment and download need the email used at Issue Certificate.</p>
+  <form id="retrieveForm" class="inline-form">
+    <input name="cert" placeholder="Certificate / registration number" required>
+    <input name="email" type="email" placeholder="Email used at Issue Certificate">
+    <button class="btn">Retrieve Certificate</button>
+  </form>
+  <div id="retrieveOut"></div>
+</section>
+
+<section class="section" id="faq">
+  <h2>Frequently Asked Questions</h2>
+  <details><summary>Is the test really free?</summary><p>Yes. The 20-question test is completely free. You only pay if you pass and want the original certificate.</p></details>
+  <details><summary>What if I fail?</summary><p>No certificate and no payment on a fail. You can give a re-exam with new random questions.</p></details>
+  <details><summary>How do employers verify my certificate?</summary><p>Every certificate has a unique registration number and QR code. Anyone can check it on the Verify Certificate page.</p></details>
+  <details><summary>I lost my certificate. How do I get it again?</summary><p>Use Get My Certificate / Retrieve Certificate with your registration number and the email you used when it was issued.</p></details>
+</section>
+
+<section class="section" id="contact">
+  <h2>Contact</h2>
+  <p>Northbridge University Certificate Services<br>Email: <a href="mailto:admin.support089@gmail.com">admin.support089@gmail.com</a><br>General: +1-855-201-4759 • info@northbridge.edu</p>
+</section>
 </main>
-<footer><p>Northbridge University Certificate Services • admin.support089@gmail.com</p>
-<p>DEMO / TEST records until official university approval. Assessment certificates are not a government licence.</p></footer>
-<script src="app.js"></script></body></html>
+
+<footer>
+  <div class="footer-grid">
+    <div><img src="assets/logo.png" alt="" class="footer-logo"><p>Northbridge University<br>Certificate Services</p></div>
+    <div><h4>Courses</h4><a href="#trades">Quick Certificates</a><a href="#language">Language Tests</a><a href="#programs">Program Bundles</a><a href="#teams">For Teams</a></div>
+    <div><h4>Certificate Services</h4><a href="#verify">Verify Certificate</a><a href="#retrieve">Get My Certificate</a><a href="#sample">Sample Certificate</a><a href="#faq">FAQ</a></div>
+    <div><h4>Contact</h4><a href="mailto:admin.support089@gmail.com">admin.support089@gmail.com</a><a href="#contact">Contact us</a></div>
+  </div>
+  <p class="legal">DEMO / TEST records until official university approval. Assessment certificates are not a government licence, diploma or accredited qualification. © Northbridge University Certificate Services</p>
+</footer>
+<a class="sticky-cta" href="#trades">TEST START NOW</a>
+<script src="app.js"></script>
+</body></html>
