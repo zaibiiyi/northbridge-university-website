@@ -134,3 +134,4 @@ footer a{display:block;color:#dbe7fb;text-decoration:none;padding:5px 0}
   .row .btn{padding:10px 14px}.footer-grid{grid-template-columns:1fr 1fr}
   .sticky-cta{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:60;text-align:center;background:linear-gradient(135deg,#0f6b3c,var(--green));color:#fff;font-weight:900;letter-spacing:.6px;padding:16px;border-radius:999px;text-decoration:none;box-shadow:0 14px 34px rgba(0,0,0,.35)}
 }
+@media(max-width:640px){.site-header{gap:8px;padding:8px 12px}.brand img{height:44px!important}.brand span{display:none}.badge{width:52px;height:52px;font-size:9px;word-break:break-word;overflow:hidden}.row{gap:10px}.row .photo{width:64px;height:64px}}
