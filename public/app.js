@@ -20,7 +20,7 @@ function badge(t){
   if(/Quality/.test(n))return["quality","QUALITY"];
   return["",n.split(/\s+/).map(w=>w[0]).slice(0,2).join("")];
 }
-function row(t){const[b,bt]=badge(t);return `<div class="row"><img class="photo" src="${photo(t)}" alt="${esc(t.name)}" loading="lazy" onerror="this.style.display='none'"><div class="badge ${b}">${esc(bt)}</div><div class="grow"><b>${esc(t.name)}</b><br><small>${esc(t.category)} • Free 20-question test</small></div><button class="btn" onclick="openTrade('${esc(t.name).replace(/'/g,"\\'")}')">Start test</button></div>`}
+function row(t){const[b,bt]=badge(t);return `<div class="row"><span class="thumb"><img class="photo" src="${photo(t)}" alt="${esc(t.name)}" loading="lazy" onerror="this.style.display='none'"><span class="badge ${b}">${esc(bt)}</span></span><div class="grow"><b>${esc(t.name)}</b><small>${esc(t.category)} • Free <span class="long">20-question </span>test</small></div><button class="btn" onclick="openTrade('${esc(t.name).replace(/'/g,"\\'")}')">Start test</button></div>`}
 function cats(){return["All",...new Set(TRADES.map(t=>t.category))]}
 function renderCats(){$("catChips").innerHTML=cats().map(c=>`<button class="${c===activeCat?"on":""}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`).join("")}
 function setCat(c){activeCat=c;shown=10;renderCats();renderList()}
