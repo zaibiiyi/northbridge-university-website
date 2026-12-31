@@ -1,0 +1,1 @@
+import{TRADES,json}from"../_lib.js";export const onRequestGet=({request})=>{const q=(new URL(request.url).searchParams.get("q")||"").toLowerCase();return json({trades:TRADES.filter(t=>t.name.toLowerCase().includes(q))});};
